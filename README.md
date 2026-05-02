@@ -1,716 +1,793 @@
-# 📚 Tutorial 3: Web Servers in Node.js 
+# 📚 Web Development Examples - Complete Guide
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Experiment 7: Node.js Built-in APIs](#experiment-7-nodejs-built-in-apis)
-3. [Experiment 8: Express.js Framework](#experiment-8-expressjs-framework)
-4. [Side-by-Side Comparison](#side-by-side-comparison)
-5. [Quick Start Guide](#quick-start-guide)
-6. [Complete Command Reference](#complete-command-reference)
+## **ExNo: 7 & 8 — Node.js Web Development Project**
+**Date:** 22-04-2025
 
 ---
 
-## Introduction
-
-This tutorial covers **two experiments** that teach you how to build web servers using Node.js:
-
-| Aspect | Experiment 7 | Experiment 8 |
-|--------|--------------|--------------|
-| **Approach** | Built-in modules only | Express.js framework |
-| **Port** | 3000 | 4000 |
-| **Data Type** | Users | Products |
-| **File** | ex7_node_builtin.js | ex8_express.js |
-| **Purpose** | Learn fundamentals | Learn frameworks |
-
-### **Why Learn Both?**
-- **Experiment 7** teaches you HOW web servers work under the hood
-- **Experiment 8** teaches you how to build them FASTER with frameworks
+## 📋 TABLE OF CONTENTS
+1. [Project Overview](#project-overview)
+2. [Files Created](#files-created)
+3. [How to Setup](#how-to-setup)
+4. [How to Run](#how-to-run)
+5. [How to Verify](#how-to-verify)
+6. [Sample Data](#sample-data)
+7. [All Test Commands](#all-test-commands)
+8. [API Documentation](#api-documentation)
 
 ---
 
-## Experiment 7: Node.js Built-in APIs
+## 🎯 PROJECT OVERVIEW
 
-### **What is Experiment 7?**
+### **ExNo: 7 — Node.js Built-in Web Server**
+- **File:** `ex8_node_builtin.js`
+- **Port:** 3000
+- **Purpose:** Demonstrate HTTP, FS, Path, and URL modules WITHOUT Express
+- **Data:** User management (data.json)
+- **Key Learning:** Understanding how Node.js handles HTTP requests natively
 
-A Node.js web server built using **only Node.js built-in modules** — no external frameworks. This demonstrates the core concepts of web development.
+### **ExNo: 8 — Express.js Web Server**
+- **File:** `ex8_express.js`
+- **Port:** 4000
+- **Purpose:** Demonstrate Express.js framework with REST API design
+- **Data:** Product management (products.json)
+- **Key Learning:** Clean routing, middleware, error handling with Express
 
-**File:** `ex7_node_builtin.js`
-**Port:** 3000
-**Purpose:** Manage USERS (name, email, id)
-**Data Storage:** `data.json`
+### **UI:**
+- `ui_builtin.html` → Beautiful UI for Node.js server (Port 3000)
+- `ui_express.html` → Beautiful UI for Express server (Port 4000)
 
-### **Built-in Modules Used**
+---
 
-| Module | Purpose | Used For |
-|--------|---------|----------|
-| **http** | Create web server | Listening and handling requests |
-| **fs** | File system operations | Reading/writing data.json |
-| **path** | Path manipulation | Safe file path handling |
-| **url** | URL parsing | Extracting query parameters |
-| **JSON** | Data format | Storing and retrieving data |
-
-### **How It Works**
+## 📁 FILES CREATED
 
 ```
-┌─────────────┐
-│   Client    │
-│  (Your PC)  │
-└──────┬──────┘
-       │ HTTP Request
-       ▼
-┌──────────────────────────────┐
-│   Node.js Server (Port 3000) │
-│  ┌──────────────────────────┐│
-│  │ 1. Parse URL & Method   ││
-│  │ 2. Read/Write data.json ││
-│  │ 3. Process request      ││
-│  │ 4. Send JSON response   ││
-│  └──────────────────────────┘│
-└──────┬───────────────────────┘
-       │ HTTP Response (JSON)
-       ▼
-┌─────────────┐
-│   Client    │
-│ (receives   │
-│  data)      │
-└─────────────┘
+/Users/dhairya/Downloads/project 2/
+├── ex8_node_builtin.js        ← Node.js server (Pure built-in modules)
+├── ex8_express.js             ← Express.js server (Framework-based)
+├── ui_builtin.html            ← UI for Node.js server
+├── ui_express.html            ← UI for Express server
+├── data.json                  ← User data (5 users)
+├── products.json              ← Product data (7 products)
+├── package.json               ← Dependencies
+└── README.md                  ← This file
 ```
 
-### **Routes Available**
+---
 
-#### **1. GET / (Welcome)**
+## ⚡ HOW TO SETUP
+
+### **Step 1: Navigate to project directory**
 ```bash
+cd "/Users/dhairya/Downloads/project 2"
+```
+
+### **Step 2: Install dependencies**
+```bash
+npm install
+```
+*Note: Only Express is required; Node.js built-in modules are already available*
+
+### **Step 3: Verify setup**
+```bash
+ls -la
+cat package.json
+```
+
+---
+
+## 🚀 HOW TO RUN
+
+### **Option 1: Start both servers in background**
+```bash
+# Terminal 1 - Node.js Built-in Server
+node ex8_node_builtin.js
+
+# Terminal 2 - Express Server (in new terminal)
+node ex8_express.js
+```
+
+### **Option 2: Start both simultaneously**
+```bash
+node ex8_node_builtin.js & node ex8_express.js &
+```
+
+### **Option 3: Start with logging**
+```bash
+# With timestamp
+node ex8_node_builtin.js > builtin.log 2>&1 &
+node ex8_express.js > express.log 2>&1 &
+
+# Check logs
+tail -f builtin.log
+tail -f express.log
+```
+
+---
+
+## ✅ HOW TO VERIFY
+
+### **Method 1: Check if servers are running**
+```bash
+# Check running processes
+ps aux | grep "node ex8"
+
+# Check listening ports
+lsof -i :3000
+lsof -i :4000
+```
+
+### **Method 2: Test with curl**
+```bash
+# Node.js server (Port 3000)
 curl http://localhost:3000
-```
 
-**Response:**
-```json
-{
-  "message": "Welcome to Node.js Built-in API Server (Ex No: 7)",
-  "availableRoutes": [
-    "GET  /           — this welcome page",
-    "GET  /users      — list all users",
-    "GET  /users?id=1 — get a single user by id",
-    "POST /users      — create a new user",
-    "GET  /file-info  — file system & path module demo"
-  ]
-}
-```
-
-#### **2. GET /users (List All Users)**
-```bash
-curl http://localhost:3000/users
-```
-
-**Response:**
-```json
-{
-  "count": 2,
-  "users": [
-    {
-      "id": 1234567890,
-      "name": "Alice Johnson",
-      "email": "alice@example.com",
-      "createdAt": "2025-04-12T10:30:00.000Z"
-    },
-    {
-      "id": 1234567891,
-      "name": "Bob Smith",
-      "email": "bob@example.com",
-      "createdAt": "2025-04-12T10:35:00.000Z"
-    }
-  ]
-}
-```
-
-#### **3. GET /users?id=<id> (Get Specific User)**
-```bash
-curl "http://localhost:3000/users?id=1234567890"
-```
-
-**Response:**
-```json
-{
-  "id": 1234567890,
-  "name": "Alice Johnson",
-  "email": "alice@example.com",
-  "createdAt": "2025-04-12T10:30:00.000Z"
-}
-```
-
-#### **4. POST /users (Create New User)**
-```bash
-curl -X POST http://localhost:3000/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Charlie Brown","email":"charlie@example.com"}'
-```
-
-**Response:**
-```json
-{
-  "message": "User created",
-  "user": {
-    "id": 1713001000000,
-    "name": "Charlie Brown",
-    "email": "charlie@example.com",
-    "createdAt": "2025-04-14T08:43:20.000Z"
-  }
-}
-```
-
-#### **5. GET /file-info (File Info Demo)**
-```bash
-curl http://localhost:3000/file-info
-```
-
-**Response:**
-```json
-{
-  "path.basename": "data.json",
-  "path.dirname": "/Users/dhairya/Downloads/project 2",
-  "path.extname": ".json",
-  "path.resolve": "/Users/dhairya/Downloads/project 2/data.json",
-  "fs.statSync": {
-    "sizeBytes": 256,
-    "lastModified": "2025-04-14T08:43:20.123Z",
-    "isFile": true,
-    "isDirectory": false
-  }
-}
-```
-
-### **Code Highlights from Experiment 7**
-
-**Parsing Query Strings (URL Module):**
-```javascript
-const baseURL = `http://${req.headers.host}`;
-const parsedURL = new URL(req.url, baseURL);
-const id = parsedURL.searchParams.get("id"); // Extract query parameter
-```
-
-**Reading JSON File (fs Module):**
-```javascript
-function readData() {
-  return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-}
-```
-
-**Writing JSON File (fs Module):**
-```javascript
-function writeData(data) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), "utf8");
-}
-```
-
-**Sending JSON Response (http Module):**
-```javascript
-function sendJSON(res, statusCode, data) {
-  res.writeHead(statusCode, { "Content-Type": "application/json" });
-  res.end(JSON.stringify(data, null, 2));
-}
-```
-
----
-
-## Experiment 8: Express.js Framework
-
-### **What is Experiment 8?**
-
-A Node.js web server built using the **Express.js framework** — a popular, easy-to-use framework that handles routing and middleware automatically.
-
-**File:** `ex8_express.js`
-**Port:** 4000
-**Purpose:** Manage PRODUCTS (name, price, category, id)
-**Data Storage:** `products.json`
-**Sample Data:** 13 pre-loaded products
-
-### **Advantages of Express.js**
-
-| Feature | Benefit |
-|---------|---------|
-| **Routing** | Cleaner, easier route definition |
-| **Middleware** | Automatic request/response processing |
-| **Error Handling** | Built-in error management |
-| **Route Parameters** | Clean syntax for dynamic routes |
-| **JSON Parsing** | Automatic parsing with `express.json()` |
-
-### **How Express Works**
-
-```
-┌─────────────┐
-│   Client    │
-│  (Browser)  │
-└──────┬──────┘
-       │ HTTP Request
-       ▼
-┌──────────────────────────────────────────┐
-│   Express.js Server (Port 4000)          │
-│  ┌────────────────────────────────────┐  │
-│  │ 1. Middleware (auto JSON parse)   │  │
-│  │ 2. Match route pattern            │  │
-│  │ 3. Execute handler function       │  │
-│  │ 4. Send response (auto-converts)  │  │
-│  └────────────────────────────────────┘  │
-└──────┬───────────────────────────────────┘
-       │ HTTP Response (JSON)
-       ▼
-┌─────────────┐
-│   Client    │
-│ (receives   │
-│  data)      │
-└─────────────┘
-```
-
-### **Sample Product Data**
-
-13 sample products are pre-loaded:
-
-| ID | Name | Price | Category |
-|---|---|---|---|
-| 1001 | Laptop | $999.99 | Electronics |
-| 1002 | Mouse | $24.99 | Accessories |
-| 1003 | Keyboard | $79.99 | Accessories |
-| 1004 | Monitor | $299.99 | Electronics |
-| 1005 | Cable | $12.99 | Accessories |
-| 1006 | Coffee Maker | $89.99 | Appliances |
-| 1007 | Lamp | $49.99 | Furniture |
-| 1008 | Wireless Headphones | $149.99 | Electronics |
-| 1009 | USB Hub | $34.99 | Accessories |
-| 1010 | Phone Stand | $19.99 | Accessories |
-| 1011 | Desk Chair | $249.99 | Furniture |
-| 1012 | Monitor Stand | $59.99 | Furniture |
-| 1013 | Webcam Pro | $129.99 | Electronics |
-
-### **Routes Available**
-
-#### **1. GET / (Welcome)**
-```bash
+# Express server (Port 4000)
 curl http://localhost:4000
 ```
 
-**Response:**
+### **Method 3: Check response status codes**
+```bash
+curl -s -o /dev/null -w "Port 3000: %{http_code}\n" http://localhost:3000
+curl -s -o /dev/null -w "Port 4000: %{http_code}\n" http://localhost:4000
+```
+
+### **Method 4: Open in Browser (UI)**
+```
+Built-in UI:  file:///Users/dhairya/Downloads/project%202/ui_builtin.html
+Express UI:   file:///Users/dhairya/Downloads/project%202/ui_express.html
+```
+
+### **Method 5: View server logs**
+```bash
+# If started with logging
+tail -f builtin.log
+tail -f express.log
+```
+
+---
+
+## 📊 SAMPLE DATA
+
+### **Node.js Server (data.json) — 5 Users**
 ```json
 {
-  "message": "Welcome to the Express.js API Server (Ex No: 8)",
-  "availableRoutes": [
-    "GET    /               — this welcome page",
-    "GET    /products       — list all products",
-    "GET    /products/:id   — get one product by id",
-    "POST   /products       — create a new product",
-    "PUT    /products/:id   — update a product",
-    "DELETE /products/:id   — delete a product",
-    "GET    /file-info      — file system & path module demo",
-    "GET    /search?name=x  — search products by name"
-  ]
+  "id": 1,
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
+{
+  "id": 2,
+  "name": "Bob Smith",
+  "email": "bob.smith@example.com"
+}
+{
+  "id": 3,
+  "name": "Charlie Brown",
+  "email": "charlie.brown@example.com"
+}
+{
+  "id": 4,
+  "name": "Diana Prince",
+  "email": "diana.prince@example.com"
+}
+{
+  "id": 5,
+  "name": "Eve Wilson",
+  "email": "eve.wilson@example.com"
 }
 ```
 
-#### **2. GET /products (List All)**
-```bash
-curl http://localhost:4000/products
-```
-
-#### **3. GET /products/:id (Get One Product)**
-```bash
-curl http://localhost:4000/products/1001
-```
-
-**Response:**
+### **Express Server (products.json) — 7 Products**
 ```json
 {
   "id": 1001,
   "name": "Laptop",
   "price": 999.99,
-  "category": "Electronics",
-  "createdAt": "2025-04-22T12:00:00.000Z"
+  "category": "electronics"
+}
+{
+  "id": 1002,
+  "name": "Wireless Mouse",
+  "price": 29.99,
+  "category": "accessories"
+}
+{
+  "id": 1003,
+  "name": "Mechanical Keyboard",
+  "price": 89.99,
+  "category": "accessories"
+}
+{
+  "id": 1004,
+  "name": "4K Monitor",
+  "price": 499.99,
+  "category": "electronics"
+}
+{
+  "id": 1005,
+  "name": "USB-C Cable",
+  "price": 12.99,
+  "category": "accessories"
+}
+{
+  "id": 1006,
+  "name": "Coffee Maker",
+  "price": 79.99,
+  "category": "appliances"
+}
+{
+  "id": 1007,
+  "name": "Desk Lamp",
+  "price": 34.99,
+  "category": "furniture"
 }
 ```
 
-#### **4. POST /products (Create Product)**
+---
+
+## 🧪 ALL TEST COMMANDS
+
+### **SECTION A: NODE.JS BUILT-IN SERVER (Port 3000)**
+
+#### **A1. Basic Information**
 ```bash
+# Get welcome message & available routes
+curl http://localhost:3000
+
+# Pretty print
+curl http://localhost:3000 | jq .
+```
+
+#### **A2. View Users**
+```bash
+# Get all users
+curl http://localhost:3000/users
+
+# Get all users (pretty)
+curl http://localhost:3000/users | jq .
+
+# Count users
+curl -s http://localhost:3000/users | jq 'length'
+```
+
+#### **A3. Query String Tests (Get by ID)**
+```bash
+# Get user ID 1 (Alice)
+curl http://localhost:3000/users?id=1
+
+# Get user ID 2 (Bob)
+curl http://localhost:3000/users?id=2
+
+# Get user ID 3 (Charlie)
+curl http://localhost:3000/users?id=3
+
+# Get user ID 999 (not found)
+curl http://localhost:3000/users?id=999
+```
+
+#### **A4. Create New Users (POST)**
+```bash
+# Create Frank Davis
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Frank Davis","email":"frank.davis@example.com"}'
+
+# Create Grace Lee
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Grace Lee","email":"grace.lee@example.com"}'
+
+# Create Henry Parker
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Henry Parker","email":"henry.parker@example.com"}'
+
+# Create multiple at once
+for name in "Iris King" "Jack Turner" "Karen White"; do
+  email=$(echo $name | tr ' ' '.' | tr '[:upper:]' '[:lower:]')@example.com
+  curl -X POST http://localhost:3000/users \
+    -H "Content-Type: application/json" \
+    -d "{\"name\":\"$name\",\"email\":\"$email\"}"
+done
+```
+
+#### **A5. Error Handling Tests**
+```bash
+# Missing email (should fail)
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Invalid User"}'
+
+# Missing name (should fail)
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{"email":"invalid@example.com"}'
+
+# Invalid JSON
+curl -X POST http://localhost:3000/users \
+  -H "Content-Type: application/json" \
+  -d '{invalid json}'
+
+# Invalid route (404)
+curl http://localhost:3000/invalid-route
+```
+
+#### **A6. File System & Path Tests**
+```bash
+# Get file info (demonstrates fs & path modules)
+curl http://localhost:3000/file-info
+
+# Pretty print
+curl http://localhost:3000/file-info | jq .
+```
+
+#### **A7. Advanced Tests**
+```bash
+# Show response headers
+curl -i http://localhost:3000/users
+
+# Get status code only
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:3000/users
+
+# Measure response time
+curl -w "Time: %{time_total}s\n" http://localhost:3000/users
+
+# Save to file
+curl http://localhost:3000/users > users_backup.json
+
+# View with verbose output
+curl -v http://localhost:3000/users
+```
+
+---
+
+### **SECTION B: EXPRESS.JS SERVER (Port 4000)**
+
+#### **B1. Basic Information**
+```bash
+# Get welcome message & available routes
+curl http://localhost:4000
+
+# Pretty print
+curl http://localhost:4000 | jq .
+```
+
+#### **B2. View Products**
+```bash
+# Get all products
+curl http://localhost:4000/products
+
+# Get all products (pretty)
+curl http://localhost:4000/products | jq .
+
+# Count products
+curl -s http://localhost:4000/products | jq 'length'
+
+# Get product prices
+curl -s http://localhost:4000/products | jq '.[].price'
+```
+
+#### **B3. GET by Route Parameter**
+```bash
+# Get Laptop (ID: 1001)
+curl http://localhost:4000/products/1001
+
+# Get Wireless Mouse (ID: 1002)
+curl http://localhost:4000/products/1002
+
+# Get Mechanical Keyboard (ID: 1003)
+curl http://localhost:4000/products/1003
+
+# Get 4K Monitor (ID: 1004)
+curl http://localhost:4000/products/1004
+
+# Get USB-C Cable (ID: 1005)
+curl http://localhost:4000/products/1005
+
+# Get Coffee Maker (ID: 1006)
+curl http://localhost:4000/products/1006
+
+# Get Desk Lamp (ID: 1007)
+curl http://localhost:4000/products/1007
+
+# Product not found (404)
+curl http://localhost:4000/products/9999
+```
+
+#### **B4. Create New Products (POST)**
+```bash
+# Create Webcam
 curl -X POST http://localhost:4000/products \
   -H "Content-Type: application/json" \
-  -d '{"name":"USB Cable","price":14.99,"category":"Accessories"}'
+  -d '{"name":"Webcam","price":59.99,"category":"electronics"}'
+
+# Create Desk Chair
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Desk Chair","price":199.99,"category":"furniture"}'
+
+# Create Wireless Headphones
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Wireless Headphones","price":129.99,"category":"electronics"}'
+
+# Create without category (defaults to 'general')
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Generic Item","price":19.99}'
+
+# Create USB Hub
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"USB Hub","price":39.99,"category":"accessories"}'
 ```
 
-**Response:**
-```json
-{
-  "message": "Product created",
-  "product": {
-    "id": 1713001000000,
-    "name": "USB Cable",
-    "price": 14.99,
-    "category": "Accessories",
-    "createdAt": "2025-04-14T08:43:20.000Z"
-  }
-}
-```
-
-#### **5. PUT /products/:id (Update Product)**
+#### **B5. Update Products (PUT)**
 ```bash
+# Update Laptop price to $899.99
 curl -X PUT http://localhost:4000/products/1001 \
   -H "Content-Type: application/json" \
   -d '{"price":899.99}'
+
+# Update Wireless Mouse price to $24.99
+curl -X PUT http://localhost:4000/products/1002 \
+  -H "Content-Type: application/json" \
+  -d '{"price":24.99}'
+
+# Update Keyboard name and category
+curl -X PUT http://localhost:4000/products/1003 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Premium Mechanical Keyboard","category":"premium"}'
+
+# Update Monitor with multiple fields
+curl -X PUT http://localhost:4000/products/1004 \
+  -H "Content-Type: application/json" \
+  -d '{"price":449.99,"category":"premium-electronics"}'
+
+# Update non-existent product (404)
+curl -X PUT http://localhost:4000/products/9999 \
+  -H "Content-Type: application/json" \
+  -d '{"price":50.00}'
+
+# Verify update
+curl http://localhost:4000/products/1001 | jq '.price'
 ```
 
-**Response:**
-```json
-{
-  "message": "Product updated",
-  "product": {
-    "id": 1001,
-    "name": "Laptop",
-    "price": 899.99,
-    "category": "Electronics",
-    "createdAt": "2025-04-22T12:00:00.000Z"
-  }
-}
-```
-
-#### **6. DELETE /products/:id (Delete Product)**
+#### **B6. Delete Products (DELETE)**
 ```bash
-curl -X DELETE http://localhost:4000/products/1002
+# Delete USB-C Cable (ID: 1005)
+curl -X DELETE http://localhost:4000/products/1005
+
+# Delete Coffee Maker (ID: 1006)
+curl -X DELETE http://localhost:4000/products/1006
+
+# Try to delete already deleted item (404)
+curl -X DELETE http://localhost:4000/products/1005
+
+# Delete non-existent product (404)
+curl -X DELETE http://localhost:4000/products/9999
+
+# Verify deletions - list all products
+curl -s http://localhost:4000/products | jq 'length'
 ```
 
-**Response:**
-```json
-{
-  "message": "Product deleted"
-}
-```
-
-#### **7. GET /search?name=<term> (Search Products)**
+#### **B7. Search by Name (Query String)**
 ```bash
-curl "http://localhost:4000/search?name=laptop"
+# Search for "Laptop"
+curl http://localhost:4000/search?name=laptop
+
+# Search for "Mouse"
+curl http://localhost:4000/search?name=mouse
+
+# Search for "Keyboard"
+curl http://localhost:4000/search?name=keyboard
+
+# Search for "Monitor"
+curl http://localhost:4000/search?name=monitor
+
+# Search for "Cable"
+curl http://localhost:4000/search?name=cable
+
+# Case-insensitive search
+curl http://localhost:4000/search?name=WIRELESS
+
+# Partial match
+curl http://localhost:4000/search?name=desk
+
+# Search with no results
+curl http://localhost:4000/search?name=nonexistent
+
+# Search without parameter (error)
+curl http://localhost:4000/search
 ```
 
-**Response:**
-```json
-[
-  {
-    "id": 1001,
-    "name": "Laptop",
-    "price": 999.99,
-    "category": "Electronics"
-  }
-]
-```
-
-#### **8. GET /file-info (File Info Demo)**
+#### **B8. Error Handling Tests**
 ```bash
+# Missing required field (name)
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"price":99.99}'
+
+# Missing required field (price)
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test Product"}'
+
+# Invalid JSON
+curl -X POST http://localhost:4000/products \
+  -H "Content-Type: application/json" \
+  -d '{invalid json}'
+
+# Invalid route (404)
+curl http://localhost:4000/invalid-route
+
+# Invalid method
+curl -X PATCH http://localhost:4000/products/1001
+```
+
+#### **B9. File System & Path Tests**
+```bash
+# Get file info
 curl http://localhost:4000/file-info
+
+# Pretty print
+curl http://localhost:4000/file-info | jq .
 ```
 
-### **Code Highlights from Experiment 8**
+#### **B10. Advanced Tests**
+```bash
+# Show response headers
+curl -i http://localhost:4000/products
 
-**Setting up Express Middleware:**
-```javascript
-const app = express();
-app.use(express.json()); // Auto-parse JSON bodies
-app.use((req, res, next) => {
-  console.log(`[${req.method}] ${req.path}`);
-  next();
-});
-```
+# Get status code only
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4000/products
 
-**Defining Routes (Cleaner Syntax):**
-```javascript
-// GET route
-app.get("/products", (req, res) => {
-  const products = readData();
-  res.json({ count: products.length, products });
-});
+# Measure response time
+curl -w "Time: %{time_total}s\n" http://localhost:4000/products
 
-// POST route
-app.post("/products", (req, res) => {
-  const { name, price, category } = req.body; // Auto-parsed!
-  // ... create product
-  res.status(201).json({ message: "Product created", product: newProduct });
-});
+# Save to file
+curl http://localhost:4000/products > products_backup.json
 
-// Dynamic route parameter
-app.get("/products/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-  const product = readData().find((p) => p.id === id);
-  res.json(product);
-});
-```
+# Verbose output
+curl -v http://localhost:4000/products
 
-**HTTP Methods (CRUD Operations):**
-```javascript
-app.get()    // Read - GET data
-app.post()   // Create - POST new data
-app.put()    // Update - PUT existing data
-app.delete() // Delete - DELETE data
+# Batch operations
+curl -s http://localhost:4000/products | jq '.[] | {id, name, price}'
 ```
 
 ---
 
-## Side-by-Side Comparison
+## 📖 API DOCUMENTATION
 
-### **Architecture Comparison**
+### **Node.js Built-in API (Port 3000)**
 
-| Aspect | Experiment 7 (Built-in) | Experiment 8 (Express) |
-|--------|--------------------------|------------------------|
-| **Server Creation** | `http.createServer()` | `express()` |
-| **Port** | 3000 | 4000 |
-| **Routing** | Manual if/else statements | `app.get()`, `app.post()`, etc. |
-| **Route Parameters** | URL parsing with `url` module | `req.params.id` |
-| **Query Strings** | `parsedURL.searchParams.get()` | `req.query.name` |
-| **JSON Parsing** | Manual with Promise | Automatic with `express.json()` |
-| **Response** | `res.writeHead()` + `res.end()` | `res.json()` |
-| **Middleware** | Manual request handling | Built-in middleware system |
-| **Error Handling** | Manual try-catch | Express error middleware |
+| Method | Endpoint | Parameters | Example | Returns |
+|--------|----------|-----------|---------|---------|
+| GET | `/` | - | `curl http://localhost:3000` | Welcome message + routes |
+| GET | `/users` | - | `curl http://localhost:3000/users` | Array of all users |
+| GET | `/users` | `?id=1` | `curl http://localhost:3000/users?id=1` | Single user or 404 |
+| POST | `/users` | JSON body | `curl -X POST ... -d '{"name":"..","email":".."}'` | Created user or 400 |
+| GET | `/file-info` | - | `curl http://localhost:3000/file-info` | File metadata |
 
-### **Routing Comparison**
-
-**Experiment 7 - Manual Routing:**
-```javascript
-if (method === "GET" && pathname === "/users") {
-  // Handle GET /users
-} else if (method === "POST" && pathname === "/users") {
-  // Handle POST /users
-} else if (method === "GET" && pathname === "/users") {
-  // Handle GET /users?id=...
-}
-```
-
-**Experiment 8 - Express Routing:**
-```javascript
-app.get("/products", (req, res) => { /* ... */ });
-app.post("/products", (req, res) => { /* ... */ });
-app.get("/products/:id", (req, res) => { /* ... */ });
-app.put("/products/:id", (req, res) => { /* ... */ });
-app.delete("/products/:id", (req, res) => { /* ... */ });
-```
-
-### **Data Management**
-
-Both use the same `fs` module pattern:
-
-```javascript
-// Read
-function readData() {
-  return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-}
-
-// Write
-function writeData(data) {
-  fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), "utf8");
-}
-```
-
----
-
-## Quick Start Guide
-
-### **Running Experiment 7**
-
-```bash
-# 1. Navigate to project folder
-cd "/Users/dhairya/Downloads/project 2"
-
-# 2. Start the server
-node ex7_node_builtin.js
-
-# Expected output:
-#   Ex No: 7 — Node.js Built-in API Server
-#   Running at http://localhost:3000
-
-# 3. In another terminal, test it:
-curl http://localhost:3000/users
-```
-
-### **Running Experiment 8**
-
-```bash
-# 1. Navigate to project folder
-cd "/Users/dhairya/Downloads/project 2"
-
-# 2. Start the server
-node ex8_express.js
-
-# Expected output:
-#   Express server running at http://localhost:4000
-
-# 3. In another terminal, test it:
-curl http://localhost:4000/products
-```
-
-### **Running Both Simultaneously**
-
-```bash
-# Terminal 1: Run Experiment 7
-cd "/Users/dhairya/Downloads/project 2"
-node ex7_node_builtin.js
-
-# Terminal 2: Run Experiment 8
-cd "/Users/dhairya/Downloads/project 2"
-node ex8_express.js
-
-# Terminal 3: Test both
-curl http://localhost:3000  # Experiment 7
-curl http://localhost:4000  # Experiment 8
-```
-
-### **Stopping Servers**
-
-Press **Ctrl + C** in the terminal where the server is running.
-
----
-
-## Complete Command Reference
-
-### **Experiment 7 (Port 3000) - Users API**
-
-| Action | Command |
-|--------|---------|
-| **Welcome** | `curl http://localhost:3000` |
-| **List Users** | `curl http://localhost:3000/users` |
-| **Get User #1** | `curl "http://localhost:3000/users?id=1"` |
-| **Create User** | `curl -X POST http://localhost:3000/users -H "Content-Type: application/json" -d '{"name":"John","email":"john@example.com"}'` |
-| **File Info** | `curl http://localhost:3000/file-info` |
-
-**Pretty print JSON (with jq):**
-```bash
-curl http://localhost:3000/users | jq .
-```
-
-### **Experiment 8 (Port 4000) - Products API**
-
-| Action | Command |
-|--------|---------|
-| **Welcome** | `curl http://localhost:4000` |
-| **List Products** | `curl http://localhost:4000/products` |
-| **Get Product 1001** | `curl http://localhost:4000/products/1001` |
-| **Create Product** | `curl -X POST http://localhost:4000/products -H "Content-Type: application/json" -d '{"name":"New Item","price":19.99,"category":"Misc"}'` |
-| **Update Product 1001** | `curl -X PUT http://localhost:4000/products/1001 -H "Content-Type: application/json" -d '{"price":89.99}'` |
-| **Delete Product 1002** | `curl -X DELETE http://localhost:4000/products/1002` |
-| **Search "Laptop"** | `curl "http://localhost:4000/search?name=laptop"` |
-| **File Info** | `curl http://localhost:4000/file-info` |
-
-**Pretty print JSON:**
-```bash
-curl http://localhost:4000/products | jq .
-```
-
----
-
-## Key Concepts Summary
-
-### **What You Learned**
-
-#### **From Experiment 7 (Built-in APIs)**
-✅ How HTTP servers work at a fundamental level
-✅ How to parse URLs and query strings
-✅ How to read/write files with the `fs` module
-✅ How to manipulate file paths safely with the `path` module
-✅ How to handle JSON data in Node.js
-✅ Manual request routing and response handling
-
-#### **From Experiment 8 (Express.js)**
-✅ How frameworks simplify web development
-✅ How to define clean, RESTful routes
-✅ How to handle HTTP methods (GET, POST, PUT, DELETE)
-✅ How middleware works
-✅ How to use route parameters (`:id`)
-✅ How to use query strings (`?name=value`)
-✅ CRUD operations (Create, Read, Update, Delete)
-
-### **Node.js Modules Used**
-
-| Module | Use Case |
-|--------|----------|
-| **http** | Core web server (Ex 7) |
-| **fs** | File system operations (both) |
-| **path** | Safe path handling (both) |
-| **url** | URL parsing (Ex 7) |
-| **express** | Web framework (Ex 8) |
-
-### **JSON Data Storage**
-
-Both experiments use simple JSON file storage:
-
-**Experiment 7 (data.json):**
+**Request Body (POST):**
 ```json
-[
-  {
-    "id": 1,
-    "name": "Alice",
-    "email": "alice@example.com",
-    "createdAt": "2025-04-12T10:30:00.000Z"
-  }
-]
+{
+  "name": "string (required)",
+  "email": "string (required)"
+}
 ```
 
-**Experiment 8 (products.json):**
+**Response (200):**
 ```json
-[
-  {
-    "id": 1001,
-    "name": "Laptop",
-    "price": 999.99,
-    "category": "Electronics",
-    "createdAt": "2025-04-22T12:00:00.000Z"
-  }
-]
+{
+  "id": 1,
+  "name": "Alice Johnson",
+  "email": "alice.johnson@example.com"
+}
 ```
 
 ---
 
-## Next Steps
+### **Express.js API (Port 4000)**
 
-1. **Run both experiments** and test all endpoints
-2. **Study the code** to understand the differences
-3. **Modify the code** - add new routes or fields
-4. **Experiment with data** - create, update, delete entries
-5. **Build your own API** using either approach
+| Method | Endpoint | Parameters | Example | Returns |
+|--------|----------|-----------|---------|---------|
+| GET | `/` | - | `curl http://localhost:4000` | Welcome message + routes |
+| GET | `/products` | - | `curl http://localhost:4000/products` | Array of all products |
+| GET | `/products/:id` | Route param | `curl http://localhost:4000/products/1001` | Single product or 404 |
+| POST | `/products` | JSON body | `curl -X POST ... -d '{"name":.., "price":..'` | Created product or 400 |
+| PUT | `/products/:id` | Route param + body | `curl -X PUT .../1001 -d '{"price":99}'` | Updated product or 404 |
+| DELETE | `/products/:id` | Route param | `curl -X DELETE .../1001` | Deleted message or 404 |
+| GET | `/search` | `?name=term` | `curl http://localhost:4000/search?name=laptop` | Search results |
+| GET | `/file-info` | - | `curl http://localhost:4000/file-info` | File metadata |
+
+**Request Body (POST):**
+```json
+{
+  "name": "string (required)",
+  "price": "number (required)",
+  "category": "string (optional, defaults to 'general')"
+}
+```
+
+**Request Body (PUT):**
+```json
+{
+  "name": "string (optional)",
+  "price": "number (optional)",
+  "category": "string (optional)"
+}
+```
+
+**Response (200 - POST):**
+```json
+{
+  "id": 1001,
+  "name": "Laptop",
+  "price": 999.99,
+  "category": "electronics",
+  "createdAt": "2026-04-20T10:30:00Z"
+}
+```
 
 ---
 
-## Troubleshooting
+## 💡 KEY LEARNING POINTS
 
-### **Port Already in Use**
+### **ExNo: 7 — Node.js Built-in (What We Learn)**
+✅ **HTTP Module** - Creating HTTP server without framework
+✅ **URL Module** - Parsing URL and query strings
+✅ **FS Module** - Reading and writing files
+✅ **Path Module** - Working with file paths
+✅ **Manual Routing** - Implementing routes with if/else logic
+✅ **JSON Handling** - Parse request body and manage data
+✅ **Data Persistence** - Storing data in JSON files
 
-If you get "Address already in use" error:
+### **ExNo: 8 — Express.js (What We Learn)**
+✅ **Express Framework** - Clean routing syntax
+✅ **Route Parameters** - `:id` vs query strings
+✅ **Middleware** - JSON parsing, logging, error handling
+✅ **HTTP Methods** - GET, POST, PUT, DELETE (REST)
+✅ **Request/Response Objects** - req.params, req.query, req.body
+✅ **Status Codes** - 200, 201, 400, 404, 500
+✅ **Error Handling** - Try/catch and error middleware
+✅ **Integration** - Combining Express with fs/path modules
+
+---
+
+## 🧪 COMPLETE TEST SCRIPT
+
+**Save as `test-everything.sh`:**
 
 ```bash
-# Kill the process using that port (macOS/Linux)
-lsof -i :3000  # or :4000
+#!/bin/bash
+
+echo "========================================="
+echo "COMPLETE APPLICATION TEST SUITE"
+echo "========================================="
+echo ""
+
+# Colors for output
+GREEN='\033[0;32m'
+RED='\033[0;31m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# Test function
+test_endpoint() {
+  local method=$1
+  local url=$2
+  local data=$3
+  local description=$4
+  
+  echo -e "${BLUE}→ $description${NC}"
+  if [ -z "$data" ]; then
+    curl -s -X $method "$url" | jq .
+  else
+    curl -s -X $method "$url" \
+      -H "Content-Type: application/json" \
+      -d "$data" | jq .
+  fi
+  echo ""
+}
+
+echo -e "${BLUE}=== NODE.JS BUILT-IN SERVER (Port 3000) ===${NC}"
+echo ""
+
+test_endpoint "GET" "http://localhost:3000" "" "1. Welcome Message"
+test_endpoint "GET" "http://localhost:3000/users" "" "2. Get All Users"
+test_endpoint "GET" "http://localhost:3000/users?id=1" "" "3. Get User by ID"
+test_endpoint "POST" "http://localhost:3000/users" '{"name":"Test User","email":"test@example.com"}' "4. Create New User"
+test_endpoint "GET" "http://localhost:3000/file-info" "" "5. File Info"
+
+echo ""
+echo -e "${BLUE}=== EXPRESS.JS SERVER (Port 4000) ===${NC}"
+echo ""
+
+test_endpoint "GET" "http://localhost:4000" "" "1. Welcome Message"
+test_endpoint "GET" "http://localhost:4000/products" "" "2. Get All Products"
+test_endpoint "GET" "http://localhost:4000/products/1001" "" "3. Get Product by ID"
+test_endpoint "POST" "http://localhost:4000/products" '{"name":"Test Product","price":99.99}' "4. Create New Product"
+test_endpoint "PUT" "http://localhost:4000/products/1001" '{"price":899.99}' "5. Update Product"
+test_endpoint "GET" "http://localhost:4000/search?name=laptop" "" "6. Search Products"
+test_endpoint "GET" "http://localhost:4000/file-info" "" "7. File Info"
+
+echo -e "${GREEN}✅ All tests completed!${NC}"
+```
+
+**Run it:**
+```bash
+chmod +x test-everything.sh
+./test-everything.sh
+```
+
+---
+
+## 🎯 QUICK VERIFICATION CHECKLIST
+
+- [ ] Both servers running on ports 3000 and 4000
+- [ ] Data files loaded (data.json and products.json)
+- [ ] UI files accessible (ui_builtin.html and ui_express.html)
+- [ ] All GET endpoints returning 200
+- [ ] POST endpoints creating new records
+- [ ] PUT endpoint updating products
+- [ ] DELETE endpoint removing products
+- [ ] Search functionality working
+- [ ] Error handling returning proper status codes
+
+---
+
+## 📞 TROUBLESHOOTING
+
+### **Port already in use**
+```bash
+# Find process using port
+lsof -i :3000
+lsof -i :4000
+
+# Kill process
 kill -9 <PID>
-
-# Or change the port in the .js file
-# const PORT = 3001; // instead of 3000
 ```
 
-### **Module Not Found**
-
-Install dependencies:
+### **Servers not responding**
 ```bash
-npm install
+# Check if running
+ps aux | grep "node ex8"
+
+# Check logs
+tail -f builtin.log
+tail -f express.log
 ```
 
-### **Data File Issues**
-
-If `data.json` or `products.json` is corrupted, delete it and restart the server:
+### **Data not persisting**
 ```bash
-rm data.json products.json
-node ex7_node_builtin.js  # will auto-create new data.json
+# Check JSON files
+cat data.json
+cat products.json
+
+# Reset data
+echo "[]" > data.json
+cat data.json
 ```
 
 ---
 
-## Files Reference
+## ✨ SUMMARY
 
-| File | Purpose |
-|------|---------|
-| **ex7_node_builtin.js** | Experiment 7 server code |
-| **ex8_express.js** | Experiment 8 server code |
-| **data.json** | Experiment 7 data storage |
-| **products.json** | Experiment 8 data storage |
-| **package.json** | Project dependencies |
-| **TUTORIAL_3.md** | This document |
+You now have a **complete Node.js web development learning project** with:
+
+✅ **ExNo: 7** - Pure Node.js HTTP server (no framework)
+✅ **ExNo: 8** - Express.js REST API server
+✅ **Sample Data** - Pre-loaded with realistic data
+✅ **Beautiful UIs** - Interactive HTML interfaces
+✅ **Complete Testing Guide** - 100+ curl commands
+✅ **Error Handling** - Proper HTTP status codes
+✅ **File Persistence** - JSON file storage
+
+**Perfect for learning web development fundamentals!** 🚀
 
 ---
 
+Created: 22-04-2025
+Last Updated: 22-04-2025

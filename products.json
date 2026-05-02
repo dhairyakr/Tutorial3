@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1001,
+    "name": "Laptop",
+    "price": 999.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-20T10:30:00Z"
+  },
+  {
+    "id": 1002,
+    "name": "Mouse",
+    "price": 34.99,
+    "category": "Accessories",
+    "createdAt": "2026-04-20T11:00:00Z"
+  },
+  {
+    "id": 1003,
+    "name": "Keyboard",
+    "price": 79.99,
+    "category": "Accessories",
+    "createdAt": "2026-04-20T12:00:00Z"
+  },
+  {
+    "id": 1004,
+    "name": "Monitor",
+    "price": 299.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-20T13:00:00Z"
+  },
+  {
+    "id": 1006,
+    "name": "Coffee Maker",
+    "price": 89.99,
+    "category": "Appliances",
+    "createdAt": "2026-04-20T15:00:00Z"
+  },
+  {
+    "id": 1007,
+    "name": "Lamp",
+    "price": 49.99,
+    "category": "Furniture",
+    "createdAt": "2026-04-20T16:00:00Z"
+  },
+  {
+    "id": 1008,
+    "name": "Wireless Headphones",
+    "price": 149.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-21T09:00:00Z"
+  },
+  {
+    "id": 1009,
+    "name": "USB Hub",
+    "price": 34.99,
+    "category": "Accessories",
+    "createdAt": "2026-04-21T10:00:00Z"
+  },
+  {
+    "id": 1010,
+    "name": "Phone Stand",
+    "price": 19.99,
+    "category": "Accessories",
+    "createdAt": "2026-04-21T11:00:00Z"
+  },
+  {
+    "id": 1011,
+    "name": "Desk Chair",
+    "price": 249.99,
+    "category": "Furniture",
+    "createdAt": "2026-04-21T12:00:00Z"
+  },
+  {
+    "id": 1012,
+    "name": "Monitor Stand",
+    "price": 59.99,
+    "category": "Furniture",
+    "createdAt": "2026-04-21T13:00:00Z"
+  },
+  {
+    "id": 1013,
+    "name": "Webcam Pro",
+    "price": 129.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-21T14:00:00Z"
+  },
+  {
+    "id": 1777368795399,
+    "name": "Test Phone",
+    "price": 599.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-28T09:33:15.399Z"
+  },
+  {
+    "id": 1777368936266,
+    "name": "Test Product",
+    "price": 99.99,
+    "category": "Electronics",
+    "createdAt": "2026-04-28T09:35:36.266Z"
+  }
+]
